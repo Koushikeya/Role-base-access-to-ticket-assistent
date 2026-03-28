@@ -1,0 +1,154 @@
+PROJECT QUICK GUIDE (BIRD'S-EYE VIEW)
+
+This is the short version.
+Use this when you want the full idea quickly.
+Use `instructions.txt` if you want the slow, detailed version.
+
+
+1. WHAT THIS PROJECT NEEDS
+
+This project has 3 main parts:
+- Frontend = what you see in the browser
+- Backend = the server that handles data
+- Database = MongoDB, where the data is stored
+
+You need these installed:
+- Node.js 20 LTS
+- MongoDB
+
+Check installation in PowerShell:
+
+   node -v
+   npm -v
+
+
+2. IMPORTANT FOLDERS
+
+Main backend folder:
+
+   cloned\ai-ticket-assistant
+
+Main frontend folder:
+
+   cloned\ai-ticket-frontend
+
+Main detailed guide:
+
+   instructions.txt
+
+
+3. DATABASE SETUP
+
+This project uses MongoDB.
+
+Backend settings file:
+
+   cloned\ai-ticket-assistant\.env
+
+In that file, the most important line is:
+
+   MONGO_URI=your_database_connection_string
+
+If using MongoDB Atlas, paste your cloud connection string there.
+
+Example:
+
+   MONGO_URI=mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/
+
+If using local MongoDB, use:
+
+   MONGO_URI=mongodb://127.0.0.1:27017/ai-ticket-assistant
+
+If MongoDB is installed locally, make sure the MongoDB service is started.
+
+
+4. BACKEND STEPS
+
+Open PowerShell in the project folder, then run:
+
+   cd cloned\ai-ticket-assistant
+   npm install
+   npm run dev
+
+What success looks like:
+- `MongoDB connected`
+- `Server at http://localhost:3000`
+
+Keep this terminal open.
+
+
+5. FRONTEND STEPS
+
+Open a second PowerShell window, then run:
+
+   cd cloned\ai-ticket-frontend
+   npm install
+   npm run dev
+
+What success looks like:
+- A browser link like `http://localhost:5173/`
+
+Keep this terminal open too.
+
+
+6. OPEN THE APP
+
+Copy the frontend link from the terminal.
+Open it in your browser.
+
+Usually the app opens at:
+
+   http://localhost:5173/
+
+The frontend talks to the backend using:
+
+   http://localhost:3000/api
+
+That setting is in:
+
+   cloned\ai-ticket-frontend\.env
+
+
+7. OPTIONAL EXTRA SERVICE
+
+This project also has an optional background service for AI/email jobs.
+
+Open a third PowerShell window and run:
+
+   cd cloned\ai-ticket-assistant
+   npm run inngest-dev
+
+Usually it runs on:
+
+   http://localhost:8288
+
+
+8. IMPORTANT RULES
+
+- Start backend before frontend
+- Do not close terminal windows while using the app
+- If something breaks, close everything and start again
+- If the page does not load, check both backend and frontend are still running
+- If database fails, check `MONGO_URI` in the backend `.env` file
+
+
+9. FASTEST POSSIBLE VERSION
+
+Backend:
+
+   cd cloned\ai-ticket-assistant
+   npm install
+   npm run dev
+
+Frontend:
+
+   cd cloned\ai-ticket-frontend
+   npm install
+   npm run dev
+
+Optional:
+
+   cd cloned\ai-ticket-assistant
+   npm run inngest-dev
+
+Then open the frontend URL in your browser.

@@ -1,0 +1,387 @@
+BEGINNER GUIDE: HOW TO RUN THIS FULL-STACK PROJECT
+
+This guide is written for someone with zero technical experience.
+Please follow the steps in the exact order.
+Do not skip steps.
+
+
+1. BASIC REQUIREMENTS (ONE-TIME SETUP)
+
+Before the project can run, your computer needs a few tools installed.
+
+You need:
+- Node.js
+- MongoDB
+- A code editor or simple folder access
+- Internet connection for the first setup
+
+Step 1: Install Node.js
+
+What is Node.js?
+Node.js is the tool that allows this project to run.
+
+What version should you install?
+- Install Node.js 20 LTS
+- If you do not see version 20, install the latest LTS version
+
+How to install it:
+1. Open your browser.
+2. Go to: https://nodejs.org
+3. Download the LTS version.
+4. Open the downloaded file.
+5. Keep clicking "Next" until installation is complete.
+6. Restart your computer after installation if possible.
+
+How to check if Node.js installed correctly:
+1. Press the `Windows` key.
+2. Type `PowerShell`.
+3. Open `Windows PowerShell`.
+4. Type this command and press Enter:
+
+   node -v
+
+5. If it shows something like `v20.x.x`, Node.js is installed correctly.
+
+Also check npm:
+1. In the same PowerShell window, type:
+
+   npm -v
+
+2. If it shows a number, npm is installed correctly.
+
+What is npm?
+npm is the tool that downloads the project packages automatically.
+
+
+Step 2: Install MongoDB
+
+What is MongoDB?
+MongoDB is the database. It stores the app's data.
+
+This project uses MongoDB.
+
+Option A: Use MongoDB Atlas (cloud database, easier for many users)
+1. Go to: https://www.mongodb.com/atlas/database
+2. Create a free account.
+3. Create a free cluster.
+4. Create a database user with username and password.
+5. In Atlas, find the "Connect" button.
+6. Choose "Drivers".
+7. Copy the connection string.
+
+It will look something like this:
+
+   mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/
+
+Replace:
+- `YOUR_USERNAME` with your database username
+- `YOUR_PASSWORD` with your database password
+
+Option B: Use MongoDB locally on your computer
+1. Go to: https://www.mongodb.com/try/download/community
+2. Download MongoDB Community Server.
+3. Install it using the default steps.
+4. During installation, make sure "Install MongoDB as a Service" is enabled if you see that option.
+
+How to check MongoDB installation:
+1. Press the `Windows` key.
+2. Type `Services`.
+3. Open the `Services` app.
+4. Look for a service named `MongoDB`.
+5. If you can see it, MongoDB is installed.
+
+
+2. SETTING UP THE DATABASE
+
+This project's backend environment file is here:
+
+   cloned\ai-ticket-assistant\.env
+
+You may need to show hidden file extensions or hidden files if you do not see it.
+
+Important:
+The `.env` file is a small settings file.
+You must edit it before the backend can connect to the database.
+
+Open the file:
+1. Open the folder you downloaded.
+2. Open the `cloned` folder.
+3. Open the `ai-ticket-assistant` folder.
+4. Find the file named `.env`.
+5. Open it with Notepad or VS Code.
+
+If you are using MongoDB Atlas (cloud database):
+Find this line:
+
+   MONGO_URI=...
+
+Replace the whole line with your own connection string, for example:
+
+   MONGO_URI=mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/
+
+Exactly what to replace:
+- Remove the old value after `MONGO_URI=`
+- Paste your new MongoDB connection string after the `=`
+
+If you are using MongoDB locally on your own computer:
+Use this format:
+
+   MONGO_URI=mongodb://127.0.0.1:27017/ai-ticket-assistant
+
+How to start MongoDB if you installed it locally:
+Option 1: Start from Services
+1. Press the `Windows` key.
+2. Type `Services`.
+3. Open `Services`.
+4. Find `MongoDB`.
+5. Right-click it.
+6. Click `Start`.
+
+Option 2: If MongoDB service is already running
+- You do not need to do anything.
+
+How to check MongoDB is working:
+1. Open PowerShell.
+2. Start the backend later using the steps below.
+3. If you see `MongoDB connected`, then the database connection worked.
+
+Other important lines in the backend `.env` file:
+- `JWT_SECRET=` can be any secret text you choose
+- `GEMINI_API_KEY=` is needed for AI features
+- `MAILTRAP_SMTP_HOST=`, `MAILTRAP_SMTP_PORT=`, `MAILTRAP_SMTP_USER=`, `MAILTRAP_SMTP_PASS=` are needed for email features
+
+If you only want the app to start for basic testing, MongoDB is the most important part.
+
+
+3. BACKEND SETUP (SERVER)
+
+The backend folder for this project is:
+
+   cloned\ai-ticket-assistant
+
+How to open the project folder in terminal:
+1. Open the main project folder on your computer.
+2. Hold `Shift` and right-click inside the folder.
+3. Click `Open PowerShell window here`.
+
+If you do not see that option:
+1. Open `Windows PowerShell`
+2. Type `cd `
+3. Then paste the path to your project folder
+4. Press Enter
+
+Now go to the backend folder by typing:
+
+   cd cloned\ai-ticket-assistant
+
+Install backend packages:
+
+   npm install
+
+What this does:
+- It downloads everything the backend needs
+
+Wait until it finishes.
+This may take a few minutes the first time.
+
+Start the backend:
+
+   npm run dev
+
+Important:
+This project uses `npm run dev` for the backend.
+Do not use `npm start` here unless the project was changed.
+
+What successful output should look like:
+- `MongoDB connected`
+- `Server at http://localhost:3000`
+
+If you see those messages, the backend is running correctly.
+
+Leave this terminal window open.
+Do not close it.
+
+
+4. FRONTEND SETUP
+
+The frontend folder for this project is:
+
+   cloned\ai-ticket-frontend
+
+Open a NEW PowerShell window.
+Do not close the backend window.
+
+Go to the frontend folder:
+
+   cd cloned\ai-ticket-frontend
+
+Important:
+If your new terminal opened somewhere else, first go back to the main project folder, then run the command above.
+
+Install frontend packages:
+
+   npm install
+
+Start the frontend:
+
+   npm run dev
+
+What successful output should look like:
+- It will show a local web address
+- Usually it will be:
+
+   http://localhost:5173/
+
+If port `5173` is busy, Vite may choose another port like `5174`.
+That is normal.
+
+Leave this terminal window open too.
+
+
+5. RUNNING THE PROJECT
+
+After the frontend starts, you will see a local URL in the terminal.
+
+Example:
+
+   http://localhost:5173/
+
+To open it:
+1. Move your mouse over the URL in PowerShell.
+2. Hold `Ctrl`.
+3. Click the link.
+
+If Ctrl + Click does not work:
+1. Select the URL with your mouse.
+2. Copy it.
+3. Paste it into your browser.
+
+What you should expect to see:
+- The app's frontend page will open in your browser
+- You should see the ticket system interface
+- You may see login or signup pages first
+
+Important:
+This frontend already expects the backend API at:
+
+   http://localhost:3000/api
+
+That setting is stored in:
+
+   cloned\ai-ticket-frontend\.env
+
+The line should look like this:
+
+   VITE_SERVER_URL=http://localhost:3000/api
+
+Do not change it unless your backend is running on a different port.
+
+
+6. IMPORTANT NOTES
+
+- Start the backend before the frontend.
+- Keep both terminal windows open while using the app.
+- If you close a terminal, that part of the app stops running.
+- The backend for this project normally runs on port `3000`.
+- The frontend normally runs on port `5173`.
+
+This project also has an extra background service called Inngest.
+It helps with background jobs like AI ticket processing and email events.
+
+If you want those background jobs to work too, open a third PowerShell window and run:
+
+   cd cloned\ai-ticket-assistant
+   npm run inngest-dev
+
+If it starts correctly, it usually runs on:
+
+   http://localhost:8288
+
+Simple restart steps if something fails:
+1. Close all PowerShell windows running the project.
+2. Open PowerShell again.
+3. Start MongoDB again if needed.
+4. Start the backend again with `npm run dev`
+5. Start the frontend again with `npm run dev`
+6. Open the frontend URL again in the browser
+
+
+7. COMMON ERRORS (SIMPLE FIXES)
+
+Problem: Port already in use
+What it means:
+- Another app is already using that port
+
+Simple fixes:
+1. Close other terminal windows that may already be running this project
+2. Restart your computer
+3. Run the command again
+4. If frontend shows a different local URL, use that new URL
+
+
+Problem: Database not connected
+What it means:
+- MongoDB is not running
+- Or the `MONGO_URI` in `.env` is wrong
+
+Simple fixes:
+1. Open `cloned\ai-ticket-assistant\.env`
+2. Check the `MONGO_URI=` line
+3. Make sure you pasted the full connection string correctly
+4. If using local MongoDB, make sure the MongoDB service is started
+5. Start the backend again
+
+
+Problem: Page not loading
+What it means:
+- Frontend may not be running
+- Backend may not be running
+
+Simple fixes:
+1. Check the backend terminal is still open
+2. Check the frontend terminal is still open
+3. Make sure backend says `MongoDB connected`
+4. Make sure frontend shows a local URL
+5. Refresh the page in the browser
+
+
+Problem: `npm install` does not work
+Simple fixes:
+1. Make sure Node.js is installed
+2. Run `node -v` and `npm -v`
+3. If they do not show versions, reinstall Node.js
+4. Restart your computer
+5. Try `npm install` again
+
+
+Problem: AI features or email features do not work
+What it means:
+- The app started, but extra services are missing
+
+Simple fixes:
+1. Check `GEMINI_API_KEY` in `cloned\ai-ticket-assistant\.env`
+2. Check the Mailtrap values in `cloned\ai-ticket-assistant\.env`
+3. Start the Inngest service with:
+
+   npm run inngest-dev
+
+
+QUICK START SUMMARY
+
+If everything is already installed, these are the main commands:
+
+Backend window:
+   cd cloned\ai-ticket-assistant
+   npm install
+   npm run dev
+
+Frontend window:
+   cd cloned\ai-ticket-frontend
+   npm install
+   npm run dev
+
+Optional background service window:
+   cd cloned\ai-ticket-assistant
+   npm run inngest-dev
+
+Then open the frontend URL shown in the terminal.
